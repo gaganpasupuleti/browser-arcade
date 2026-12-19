@@ -1,0 +1,103 @@
+.sudoku-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 0;
+  width: 100%;
+  max-width: 396px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: linear-gradient(145deg, var(--accent-soft), transparent 60%);
+}
+
+.sudoku-cell {
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  background: var(--surface-solid);
+  font-size: clamp(1rem, 4vw, 1.35rem);
+  font-weight: 600;
+  color: var(--text);
+  padding: 0;
+  transition: background var(--motion), box-shadow var(--motion), transform var(--motion);
+}
+
+.sudoku-cell:nth-child(3n) {
+  border-right-width: 2px;
+  border-right-color: var(--accent);
+  opacity: 1;
+}
+
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 27),
+.sudoku-cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--accent);
+}
+
+.sudoku-cell--given {
+  background: linear-gradient(180deg, var(--bg), var(--surface-solid));
+  color: var(--text);
+  font-weight: 800;
+}
+
+.sudoku-cell--selected {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  z-index: 1;
+}
+
+.sudoku-cell--conflict {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.sudoku-cell--wrong {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.sudoku-cell--hinted {
+  color: var(--accent);
+  text-shadow: 0 0 12px var(--accent-glow);
+}
+
+.sudoku-numpad {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: 100%;
+  max-width: 396px;
+}
+
+.sudoku-numpad button {
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-solid);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform var(--motion), background var(--motion), box-shadow var(--motion);
+}
+
+.sudoku-numpad button:hover:not(:disabled) {
+  background: var(--accent-soft);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.sudoku-numpad button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.sudoku-meta {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}

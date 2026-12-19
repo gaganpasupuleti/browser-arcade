@@ -1,0 +1,66 @@
+:root {
+  --bg: #eef1f8;
+  --bg-mesh-1: rgba(79, 70, 229, 0.12);
+  --bg-mesh-2: rgba(236, 72, 153, 0.1);
+  --bg-mesh-3: rgba(16, 185, 129, 0.08);
+  --surface: rgba(255, 255, 255, 0.72);
+  --surface-solid: #ffffff;
+  --border: rgba(99, 102, 241, 0.15);
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #4f46e5;
+  --accent-hover: #4338ca;
+  --accent-soft: rgba(79, 70, 229, 0.12);
+  --accent-glow: rgba(79, 70, 229, 0.35);
+  --pink: #ec4899;
+  --pink-glow: rgba(236, 72, 153, 0.4);
+  --teal: #14b8a6;
+  --teal-glow: rgba(20, 184, 166, 0.35);
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #059669;
+  --success-soft: #ecfdf5;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 16px 40px rgba(79, 70, 229, 0.08);
+  --shadow-hover: 0 8px 24px rgba(15, 23, 42, 0.1), 0 24px 56px rgba(79, 70, 229, 0.15);
+  --font: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', 'DM Sans', system-ui, sans-serif;
+  --motion: 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --max-width: 960px;
+  --glass-blur: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #080b14;
+    --bg-mesh-1: rgba(99, 102, 241, 0.22);
+    --bg-mesh-2: rgba(244, 114, 182, 0.14);
+    --bg-mesh-3: rgba(52, 211, 153, 0.1);
+    --surface: rgba(22, 27, 42, 0.75);
+    --surface-solid: #161b2a;
+    --border: rgba(129, 140, 248, 0.18);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #818cf8;
+    --accent-hover: #a5b4fc;
+    --accent-soft: rgba(129, 140, 248, 0.15);
+    --accent-glow: rgba(129, 140, 248, 0.4);
+    --pink: #f472b6;
+    --pink-glow: rgba(244, 114, 182, 0.35);
+    --teal: #2dd4bf;
+    --teal-glow: rgba(45, 212, 191, 0.3);
+    --danger: #f87171;
+    --danger-soft: #450a0a;
+    --success: #34d399;
+    --success-soft: #064e3b;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35), 0 16px 48px rgba(99, 102, 241, 0.12);
+    --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.45), 0 28px 64px rgba(99, 102, 241, 0.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+  }
+}

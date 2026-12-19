@@ -1,0 +1,47 @@
+.snake-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.snake-canvas-wrap {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #0c1020;
+}
+
+.snake-canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.snake-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(3, 52px);
+  gap: 8px;
+  justify-content: center;
+}
+
+.snake-dpad .empty {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.snake-overlay {
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--muted);
+  min-height: 1.4em;
+}
+
+.snake-overlay strong {
+  color: var(--text);
+  text-shadow: 0 0 24px var(--accent-glow);
+}
