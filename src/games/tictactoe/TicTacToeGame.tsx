@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useAudio } from '../../audio/AudioProvider'
+import { useAudio } from '../../audio/useAudio'
 import {
   bestMove,
   emptyBoard,

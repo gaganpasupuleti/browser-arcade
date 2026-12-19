@@ -1,4 +1,6 @@
-import { useAudio } from '../audio/AudioProvider'
+import { useState } from 'react'
+import { useAudio } from '../audio/useAudio'
+import { SHARE_URL } from '../config'
 import { GameCard } from './GameCard'
 
 export type GameId = 'snake' | 'sudoku' | 'tictactoe'
@@ -28,16 +30,17 @@ const GAMES: { id: GameId; icon: string; title: string; description: string }[] 
   },
 ]
 
-const SHARE_URL = 'https://time-pass-production.up.railway.app'
-
 export function GameHub({ onSelect }: Props) {
   const { playSelect, unlockAudio } = useAudio()
+  const [copied, setCopied] = useState(false)
 
   const copyLink = async () => {
     try {
       await navigator.clipboard.writeText(SHARE_URL)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
     } catch {
-      /* ignore */
+      setCopied(false)
     }
   }
 
@@ -51,8 +54,8 @@ export function GameHub({ onSelect }: Props) {
             {SHARE_URL.replace('https://', '')}
           </a>
         </p>
-        <button type="button" className="btn btn--primary btn--sm" onClick={copyLink}>
-          Copy link
+        <button type="button" className="btn btn--primary btn--sm" onClick={() => void copyLink()}>
+          {copied ? 'Copied!' : 'Copy link'}
         </button>
       </div>
       <img

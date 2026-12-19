@@ -1,4 +1,4 @@
-import { useAudio } from '../audio/AudioProvider'
+import { useAudio } from '../audio/useAudio'
 
 export function AudioControls() {
   const { musicOn, sfxOn, toggleMusic, toggleSfx, unlockAudio } = useAudio()

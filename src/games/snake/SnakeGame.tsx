@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { useAudio } from '../../audio/AudioProvider'
+import { useAudio } from '../../audio/useAudio'
 import {
   createInitialState,
   GRID_SIZE,
@@ -19,12 +19,15 @@ export function SnakeGame() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const wrapRef = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<SnakeState>(() => createInitialState())
-  const [highScore, setHighScore] = useState(() => loadHighScore())
   const stateRef = useRef(state)
   const prevScoreRef = useRef(0)
   const prevGameOverRef = useRef(false)
   const rafRef = useRef(0)
-  stateRef.current = state
+  const displayBest = Math.max(loadHighScore(), state.score)
+
+  useEffect(() => {
+    stateRef.current = state
+  }, [state])
 
   const paint = useCallback((timeMs: number) => {
     const canvas = canvasRef.current
@@ -60,6 +63,9 @@ export function SnakeGame() {
   useEffect(() => {
     if (state.score > prevScoreRef.current) {
       playEat()
+      if (state.score > loadHighScore()) {
+        saveHighScore(state.score)
+      }
     }
     prevScoreRef.current = state.score
   }, [state.score, playEat])
@@ -70,13 +76,6 @@ export function SnakeGame() {
     }
     prevGameOverRef.current = state.gameOver
   }, [state.gameOver, playGameOver])
-
-  useEffect(() => {
-    if (state.score > highScore) {
-      setHighScore(state.score)
-      saveHighScore(state.score)
-    }
-  }, [state.score, highScore])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -139,7 +138,7 @@ export function SnakeGame() {
           Score: <strong>{state.score}</strong>
         </span>
         <span className="toolbar__stat badge-stat">
-          Best: <strong>{highScore}</strong>
+          Best: <strong>{displayBest}</strong>
         </span>
         <div className="toolbar__spacer" />
         {state.gameOver ? (

@@ -1,36 +1,10 @@
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type ReactNode,
-} from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { AudioCtx, type AudioApi } from './audioContext'
 import { attachMusicBus, setMusicMuted, startMusic, stopMusic } from './music'
 import * as sfx from './sfx'
 
 const LS_MUSIC = 'arcade-music-on'
 const LS_SFX = 'arcade-sfx-on'
-
-type AudioApi = {
-  musicOn: boolean
-  sfxOn: boolean
-  toggleMusic: () => void
-  toggleSfx: () => void
-  unlockAudio: () => void
-  playSelect: () => void
-  playMove: () => void
-  playEat: () => void
-  playGameOver: () => void
-  playWin: () => void
-  playHint: () => void
-  playPlaceX: () => void
-  playPlaceO: () => void
-}
-
-const AudioCtx = createContext<AudioApi | null>(null)
 
 export function AudioProvider({ children }: { children: ReactNode }) {
   const ctxRef = useRef<AudioContext | null>(null)
@@ -145,10 +119,4 @@ export function AudioProvider({ children }: { children: ReactNode }) {
   )
 
   return <AudioCtx.Provider value={value}>{children}</AudioCtx.Provider>
-}
-
-export function useAudio() {
-  const v = useContext(AudioCtx)
-  if (!v) throw new Error('useAudio must be used within AudioProvider')
-  return v
 }
