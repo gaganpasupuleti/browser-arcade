@@ -20,6 +20,12 @@ npm run preview
 
 Static files are output to `dist/` and can be hosted on any static file host.
 
+## Railway public access
+
+Production uses `PAUSE_PUBLIC_ACCESS=true` via `railway.toml` (`environments.production.deploy`) to show a maintenance page instead of the games.
+
+To **resume** public play, remove that production `startCommand` override (or set `startCommand = "npm run start"` without the env var) and redeploy. You can also toggle `sleepApplication` on the Railway service via the GraphQL API if you have a project token.
+
 ## Games
 
 - **Snake** — Arrow keys or WASD; Space to pause; on-screen D-pad for touch. High score is saved in `localStorage`.
